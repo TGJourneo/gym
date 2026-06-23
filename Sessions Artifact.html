@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Off Season Plan</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap');
+
+  :root {
+    --bg: #0d0f12;
+    --surface: #161a1f;
+    --surface2: #1e2329;
+    --border: #2a3040;
+    --accent: #e8ff47;
+    --accent2: #47c8ff;
+    --red: #ff4757;
+    --text: #e8edf2;
+    --muted: #6b7a90;
+    --green: #47ffb0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    min-height: 100vh;
+    padding-bottom: 90px;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--surface);
+    border-bottom: 2px solid var(--accent);
+    padding: 18px 16px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+  .header h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    line-height: 1;
+  }
+
+  /* TAB NAV */
+  .tab-nav {
+    display: flex;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: sticky;
+    top: 74px;
+    z-index: 99;
+  }
+  .tab-nav::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 1;
+    min-width: 80px;
+    padding: 12px 8px;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: var(--muted);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* CONTENT */
+  .tab-content { display: none; padding: 16px; }
+  .tab-content.active { display: block; }
+
+  /* SECTION HEADERS */
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent);
+    margin: 24px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-title:first-child { margin-top: 0; }
+
+  /* WEEK GRID */
+  .week-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .day-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .day-card.rest-day { opacity: 0.6; cursor: default; }
+  .day-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+  }
+  .day-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .day-tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+  .tag-cardio { background: rgba(71,200,255,0.15); color: var(--accent2); }
+  .tag-weights { background: rgba(232,255,71,0.15); color: var(--accent); }
+  .tag-rest { background: rgba(107,122,144,0.15); color: var(--muted); }
+  .tag-combined { background: rgba(71,255,176,0.15); color: var(--green); }
+  .chevron {
+    color: var(--muted);
+    font-size: 16px;
+    transition: transform 0.2s;
+    margin-left: 8px;
+  }
+  .day-card.open .chevron { transform: rotate(180deg); }
+  .day-detail {
+    display: none;
+    padding: 0 14px 14px;
+    border-top: 1px solid var(--border);
+  }
+  .day-card.open .day-detail { display: block; }
+
+  /* TIMING ROWS */
+  .timing-row {
+    display: flex;
+    gap: 12px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    align-items: flex-start;
+  }
+  .timing-row:last-child { border-bottom: none; }
+  .timing-time {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--accent);
+    min-width: 70px;
+    padding-top: 1px;
+  }
+  .timing-act { color: var(--text); line-height: 1.4; }
+
+  /* CARDIO BLOCKS */
+  .cardio-block {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent2);
+    border-radius: 6px;
+    padding: 12px;
+    margin-top: 12px;
+  }
+  .cardio-block h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 8px;
+  }
+  .cardio-block ul { padding-left: 16px; }
+  .cardio-block li { font-size: 13px; color: var(--text); margin-bottom: 4px; line-height: 1.4; }
+
+  /* EXERCISE TABLE */
+  .ex-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  .ex-table thead tr {
+    background: var(--surface2);
+  }
+  .ex-table th {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 8px 10px;
+    text-align: left;
+  }
+  .ex-table td {
+    padding: 9px 10px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.4;
+  }
+  .ex-table tr:last-child td { border-bottom: none; }
+  .ex-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+  .ex-name { font-weight: 600; color: var(--text); }
+  .ex-sets { color: var(--accent); font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 700; }
+  .ex-note { color: var(--muted); font-size: 12px; }
+
+  /* SLEEP BADGE */
+  .sleep-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(71,255,176,0.1);
+    border: 1px solid rgba(71,255,176,0.3);
+    color: var(--green);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 6px;
+    margin-top: 10px;
+  }
+
+  /* MACRO CARDS */
+  .macro-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .macro-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+  }
+  .macro-card.full { grid-column: 1 / -1; }
+  .macro-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .macro-value {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .macro-unit {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* MEAL CARDS */
+  .meal-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 10px;
+    cursor: pointer;
+  }
+  .meal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+  }
+  .meal-left { display: flex; align-items: center; gap: 10px; }
+  .meal-num {
+    background: var(--accent);
+    color: var(--bg);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .meal-info h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .meal-kcal {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+  .meal-body {
+    display: none;
+    padding: 0 14px 14px;
+    border-top: 1px solid var(--border);
+  }
+  .meal-card.open .meal-body { display: block; }
+  .meal-macros {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 10px;
+  }
+  .meal-macro {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .meal-macro span { color: var(--muted); font-weight: 400; }
+  .meal-items { list-style: none; }
+  .meal-items li {
+    font-size: 13px;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .meal-items li:last-child { border-bottom: none; }
+  .meal-items li::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* MEAL TIMING TABS */
+  .day-type-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .day-type-tabs::-webkit-scrollbar { display: none; }
+  .dt-btn {
+    flex-shrink: 0;
+    padding: 8px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: var(--muted);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .dt-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+  }
+  .timing-panel { display: none; }
+  .timing-panel.active { display: block; }
+
+  /* VARIATIONS */
+  .variation-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 10px;
+  }
+  .variation-card h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 6px;
+  }
+  .variation-card p { font-size: 13px; color: var(--text); line-height: 1.5; margin-bottom: 6px; }
+  .variation-card a {
+    font-size: 12px;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  /* REMINDERS */
+  .reminder-item {
+    display: flex;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    line-height: 1.5;
+    align-items: flex-start;
+  }
+  .reminder-item:last-child { border-bottom: none; }
+  .reminder-icon {
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* BOTTOM NAV */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: flex;
+    z-index: 200;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .nav-btn {
+    flex: 1;
+    padding: 12px 8px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.2s;
+  }
+  .nav-btn.active { color: var(--accent); }
+  .nav-icon { font-size: 20px; line-height: 1; }
+
+  /* UTIL */
+  .info-box {
+    background: rgba(232,255,71,0.07);
+    border: 1px solid rgba(232,255,71,0.2);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+  .info-box strong { color: var(--accent); }
+
+  .subsection {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent2);
+    margin: 20px 0 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-label">Prop Forward</div>
+  <h1>Off Season Plan</h1>
+</div>
+
+<div class="tab-nav" id="mainNav">
+  <button class="tab-btn active" onclick="showTab('week')">Week</button>
+  <button class="tab-btn" onclick="showTab('sessions')">Sessions</button>
+  <button class="tab-btn" onclick="showTab('nutrition')">Nutrition</button>
+  <button class="tab-btn" onclick="showTab('meals')">Meals</button>
+  <button class="tab-btn" onclick="showTab('reminders')">Tips</button>
+</div>
+
+<!-- WEEK VIEW -->
+<div class="tab-content active" id="tab-week">
+  <div class="section-title">Weekly Schedule</div>
+
+  <!-- MONDAY -->
+  <div class="day-card" onclick="toggleDay(this)">
+    <div class="day-card-header">
+      <span class="day-name">Monday</span>
+      <div style="display:flex;align-items:center;gap:4px">
+        <div class="day-tags">
+          <span class="tag tag-cardio">Cardio</span>
+          <span class="tag tag-weights">Weights</span>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+    </div>
+    <div class="day-detail">
+      <div class="subsection">Morning</div>
+      <div class="timing-row"><span class="timing-time">6:15am</span><span class="timing-act">Wake up</span></div>
+      <div class="timing-row"><span class="timing-time">6:25am</span><span class="timing-act">Leave for cardio gym</span></div>
+      <div class="timing-row"><span class="timing-time">6:30am</span><span class="timing-act">Cardio – Aerobic Base (30 min)</span></div>
+      <div class="timing-row"><span class="timing-time">7:00am</span><span class="timing-act">Done, drive home</span></div>
+      <div class="timing-row"><span class="timing-time">7:10am</span><span class="timing-act">Shower and get ready</span></div>
+      <div class="timing-row"><span class="timing-time">7:40am</span><span class="timing-act">Breakfast</span></div>
+      <div class="timing-row"><span class="timing-time">8:20am</span><span class="timing-act">Leave for work</span></div>
+      <div class="subsection">Evening</div>
+      <div class="timing-row"><span class="timing-time">5:00–5:30</span><span class="timing-act">Finish work, drive home</span></div>
+      <div class="timing-row"><span class="timing-time">5:20–5:50</span><span class="timing-act">Pre-training snack</span></div>
+      <div class="timing-row"><span class="timing-time">6:20–6:50</span><span class="timing-act">Leave for weights gym</span></div>
+      <div class="timing-row"><span class="timing-time">6:40–7:10</span><span class="timing-act">Weights – Lower A (Strength)</span></div>
+      <div class="timing-row"><span class="timing-time">8:10–8:40</span><span class="timing-act">Session done, drive home</span></div>
+      <div class="timing-row"><span class="timing-time">8:30–9:00</span><span class="timing-act">Post-weights meal</span></div>
+      <div class="timing-row"><span class="timing-time">10:00–10:30</span><span class="timing-act">Before bed snack</span></div>
+      <div class="timing-row"><span class="timing-time">10:15pm</span><span class="timing-act">In bed</span></div>
+      <div class="sleep-badge">💤 Sleep ~8 hrs</div>
+    </div>
+  </div>
+
+  <!-- TUESDAY -->
+  <div class="day-card" onclick="toggleDay(this)">
+    <div class="day-card-header">
+      <span class="day-name">Tuesday</span>
+      <div style="display:flex;align-items:center;gap:4px">
+        <div class="day-tags">
+          <span class="tag tag-cardio">Cardio</span>
+          <span class="tag tag-weights">Weights</span>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+    </div>
+    <div class="day-detail">
+      <div class="subsection">Morning</div>
+      <div class="timing-row"><span class="timing-time">6:15am</span><span class="timing-act">Wake up</span></div>
+      <div class="timing-row"><span class="timing-time">6:25am</span><span class="timing-act">Leave for cardio gym</span></div>
+      <div class="timing-row"><span class="timing-time">6:30am</span><span class="timing-act">Cardio – Threshold Work (30 min)</span></div>
+      <div class="timing-row"><span class="timing-time">7:00am</span><span class="timing-act">Done, drive home</span></div>
+      <div class="timing-row"><span class="timing-time">7:10am</span><span class="timing-act">Shower and get ready</span></div>
+      <div class="timing-row"><span class="timing-time">7:40am</span><span class="timing-act">Breakfast</span></div>
+      <div class="timing-row"><span class="timing-time">8:20am</span><span class="timing-act">Leave for work</span></div>
+      <div class="subsection">Evening</div>
+      <div class="timing-row"><span class="timing-time">5:00–5:30</span><span class="timing-act">Finish work, drive home</span></div>
+      <div class="timing-row"><span class="timing-time">5:20–5:50</span><span class="timing-act">Pre-training snack</span></div>
+      <div class="timing-row"><span class="timing-time">6:20–6:50</span><span class="timing-act">Leave for weights gym</span></div>
+      <div class="timing-row"><span class="timing-time">6:40–7:10</span><span class="timing-act">Weights – Upper A (Push/Pull)</span></div>
+      <div class="timing-row"><span class="timing-time">8:10–8:40</span><span class="timing-act">Session done, drive home</span></div>
+      <div class="timing-row"><span class="timing-time">8:30–9:00</span><span class="timing-act">Post-weights meal</span></div>
+      <div class="timing-row"><span class="timing-time">10:00–10:30</span><span class="timing-act">Before bed snack</span></div>
+      <div class="timing-row"><span class="timing-time">10:15pm</span><span class="timing-act">In bed</span></div>
+      <div class="sleep-badge">💤 Sleep ~8 hrs</div>
+    </div>
+  </div>
+
+  <!-- WEDNESDAY -->
+  <div class="day-card rest-day">
+    <div class="day-card-header">
+      <span class="day-name">Wednesday</span>
+      <div class="day-tags"><span class="tag tag-rest">Rest</span></div>
+    </div>
+  </div>
+
+  <!-- THURSDAY -->
+  <div class="day-card" onclick="toggleDay(this)">
+    <div class="day-card-header">
+      <span class="day-name">Thursday</span>
+      <div style="display:flex;align-items:center;gap:4px">
+        <div class="day-tags">
+          <span class="tag tag-cardio">Cardio</span>
+          <span class="tag tag-weights">Weights</span>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+    </div>
+    <div class="day-detail">
+      <div class="subsection">Morning</div>
+      <div class="timing-row"><span class="timing-time">6:15am</span><span class="timing-act">Wake up</span></div>
+      <div class="timing-row"><span class="timing-time">6:25am</span><span class="timing-act">Leave for cardio gym</span></div>
+      <div class="timing-row"><span class="timing-time">6:30am</span><span class="timing-act">Cardio – Mixed Conditioning (30 min)</span></div>
+      <div class="timing-row"><span class="timing-time">7:00am</span><span class="timing-act">Done, drive home</span></div>
+      <div class="timing-row"><span class="timing-time">7:10am</span><span class="timing-act">Shower and get ready</span></div>
+      <div class="timing-row"><span class="timing-time">7:40am</span><span class="timing-act">Breakfast</span></div>
+      <div class="timing-row"><span class="timing-time">8:20am</span><span class="timing-act">Leave for work</span></div>
+      <div class="subsection">Evening</div>
+      <div class="timing-row"><span class="timing-time">5:00–5:30</span><span class="timing-act">Finish work, drive home</span></div>
+      <div class="timing-row"><span class="timing-time">5:20–5:50</span><span class="timing-act">Pre-training snack</span></div>
+      <div class="timing-row"><span class="timing-time">6:20–6:50</span><span class="timing-act">Leave for weights gym</span></div>
+      <div class="timing-row"><span class="timing-time">6:40–7:10</span><span class="timing-act">Weights – Lower B (Power)</span></div>
+      <div class="timing-row"><span class="timing-time">8:10–8:40</span><span class="timing-act">Session done, drive home</span></div>
+      <div class="timing-row"><span class="timing-time">8:30–9:00</span><span class="timing-act">Post-weights meal</span></div>
+      <div class="timing-row"><span class="timing-time">10:00–10:30</span><span class="timing-act">Before bed snack</span></div>
+      <div class="timing-row"><span class="timing-time">10:15pm</span><span class="timing-act">In bed</span></div>
+      <div class="sleep-badge">💤 Sleep ~8 hrs</div>
+    </div>
+  </div>
+
+  <!-- FRIDAY -->
+  <div class="day-card rest-day">
+    <div class="day-card-header">
+      <span class="day-name">Friday</span>
+      <div class="day-tags"><span class="tag tag-rest">Rest</span></div>
+    </div>
+  </div>
+
+  <!-- SATURDAY -->
+  <div class="day-card" onclick="toggleDay(this)">
+    <div class="day-card-header">
+      <span class="day-name">Saturday</span>
+      <div style="display:flex;align-items:center;gap:4px">
+        <div class="day-tags"><span class="tag tag-combined">Combined</span></div>
+        <span class="chevron">▼</span>
+      </div>
+    </div>
+    <div class="day-detail">
+      <div class="timing-row"><span class="timing-time">9:00am</span><span class="timing-act">Wake up</span></div>
+      <div class="timing-row"><span class="timing-time">9:15am</span><span class="timing-act">Breakfast</span></div>
+      <div class="timing-row"><span class="timing-time">10:15am</span><span class="timing-act">Leave for cardio gym</span></div>
+      <div class="timing-row"><span class="timing-time">10:20am</span><span class="timing-act">Cardio – Active Recovery (30 min)</span></div>
+      <div class="timing-row"><span class="timing-time">10:50am</span><span class="timing-act">Done, drive home</span></div>
+      <div class="timing-row"><span class="timing-time">11:00am</span><span class="timing-act">Shower</span></div>
+      <div class="timing-row"><span class="timing-time">11:30am</span><span class="timing-act">Mid morning snack</span></div>
+      <div class="timing-row"><span class="timing-time">1:00pm</span><span class="timing-act">Lunch</span></div>
+      <div class="timing-row"><span class="timing-time">3:30pm</span><span class="timing-act">Pre-training snack</span></div>
+      <div class="timing-row"><span class="timing-time">4:30pm</span><span class="timing-act">Leave for weights gym</span></div>
+      <div class="timing-row"><span class="timing-time">4:50pm</span><span class="timing-act">Weights – Upper B (Vertical)</span></div>
+      <div class="timing-row"><span class="timing-time">6:20pm</span><span class="timing-act">Session done, drive home</span></div>
+      <div class="timing-row"><span class="timing-time">6:40pm</span><span class="timing-act">Post-weights meal</span></div>
+      <div class="timing-row"><span class="timing-time">9:30pm</span><span class="timing-act">Before bed snack</span></div>
+      <div class="timing-row"><span class="timing-time">11:00pm</span><span class="timing-act">In bed</span></div>
+      <div class="sleep-badge">💤 Sleep ~10 hrs</div>
+    </div>
+  </div>
+
+  <!-- SUNDAY -->
+  <div class="day-card rest-day">
+    <div class="day-card-header">
+      <span class="day-name">Sunday</span>
+      <div class="day-tags"><span class="tag tag-rest">Full Rest</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- SESSIONS VIEW -->
+<div class="tab-content" id="tab-sessions">
+  <div class="section-title">Morning Cardio</div>
+
+  <div class="cardio-block">
+    <h4>Monday – Aerobic Base</h4>
+    <ul>
+      <li>5 min walk warmup</li>
+      <li>20 min row or bike at 65–70% max HR</li>
+      <li>Conversational pace throughout</li>
+      <li>5 min cooldown walk</li>
+    </ul>
+  </div>
+
+  <div class="cardio-block">
+    <h4>Tuesday – Threshold Work</h4>
+    <ul>
+      <li>5 min easy row or bike</li>
+      <li>6 x 2 min hard effort (80–85% max HR)</li>
+      <li>1 min easy recovery between each</li>
+      <li>5 min cooldown</li>
+    </ul>
+  </div>
+
+  <div class="cardio-block">
+    <h4>Thursday – Mixed Conditioning</h4>
+    <ul>
+      <li>5 min bike warmup</li>
+      <li>4 rounds: 3 min ski erg/row hard + 1 min farmers carry or sled + 1 min rest</li>
+      <li>No sled/ski erg? 4 min bike sprint + 1 min rest x 4</li>
+      <li>5 min cooldown</li>
+    </ul>
+  </div>
+
+  <div class="cardio-block">
+    <h4>Saturday – Active Recovery</h4>
+    <ul>
+      <li>30 min incline treadmill walk (3.5–4mph, 8–10% incline)</li>
+      <li>Or 30 min easy bike</li>
+      <li>Keep HR under 65% max – weights follow later</li>
+    </ul>
+  </div>
+
+  <div class="section-title">Evening Weights</div>
+
+  <div class="subsection">Monday – Lower A (Strength)</div>
+  <table class="ex-table">
+    <thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ex-name">Hack Squat</span><br><span class="ex-note">Feet shoulder width, toes out, full depth</span></td><td class="ex-sets">5</td><td>4–6</td></tr>
+      <tr><td><span class="ex-name">Romanian Deadlift</span><br><span class="ex-note">3 sec eccentric</span></td><td class="ex-sets">4</td><td>6–8</td></tr>
+      <tr><td><span class="ex-name">Leg Press</span><br><span class="ex-note">Feet high and wide</span></td><td class="ex-sets">3</td><td>8–10</td></tr>
+      <tr><td><span class="ex-name">Nordic Curl</span><br><span class="ex-note">Hamstring injury prevention</span></td><td class="ex-sets">3</td><td>6–8</td></tr>
+      <tr><td><span class="ex-name">Seated Calf Raise</span></td><td class="ex-sets">3</td><td>12–15</td></tr>
+      <tr><td><span class="ex-name">Neck Flexion/Extension</span><br><span class="ex-note">Plate or band</span></td><td class="ex-sets">3</td><td>12–15</td></tr>
+    </tbody>
+  </table>
+
+  <div class="subsection">Tuesday – Upper A (Horizontal Push/Pull)</div>
+  <table class="ex-table">
+    <thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ex-name">Barbell Bench Press</span><br><span class="ex-note">Just outside shoulder width</span></td><td class="ex-sets">5</td><td>4–6</td></tr>
+      <tr><td><span class="ex-name">Barbell Row</span><br><span class="ex-note">Chest-supported if lower back is tired</span></td><td class="ex-sets">4</td><td>6–8</td></tr>
+      <tr><td><span class="ex-name">Close Grip Bench Press</span><br><span class="ex-note">Hands shoulder width, elbows tucked</span></td><td class="ex-sets">3</td><td>6–10</td></tr>
+      <tr><td><span class="ex-name">Single Arm Dumbbell Row</span><br><span class="ex-note">Heavy</span></td><td class="ex-sets">3</td><td>10–12</td></tr>
+      <tr><td><span class="ex-name">Face Pulls</span><br><span class="ex-note">Rotator cuff health – don't skip</span></td><td class="ex-sets">4</td><td>15</td></tr>
+      <tr><td><span class="ex-name">Barbell Shrugs</span><br><span class="ex-note">Heavy</span></td><td class="ex-sets">3</td><td>10–12</td></tr>
+    </tbody>
+  </table>
+
+  <div class="subsection">Thursday – Lower B (Power & Posterior Chain)</div>
+  <table class="ex-table">
+    <thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ex-name">Trap Bar Deadlift</span><br><span class="ex-note">Best deadlift variation for props</span></td><td class="ex-sets">5</td><td>3–5</td></tr>
+      <tr><td><span class="ex-name">Bulgarian Split Squat</span><br><span class="ex-note">Use wall for balance if needed</span></td><td class="ex-sets">3</td><td>8 each</td></tr>
+      <tr><td><span class="ex-name">Hip Thrust</span><br><span class="ex-note">Drive from glutes</span></td><td class="ex-sets">4</td><td>8–10</td></tr>
+      <tr><td><span class="ex-name">Leg Curl (machine)</span></td><td class="ex-sets">3</td><td>10–12</td></tr>
+      <tr><td><span class="ex-name">Farmers Carry</span><br><span class="ex-note">Closest gym equivalent to a scrum hold</span></td><td class="ex-sets">4</td><td>30–40m</td></tr>
+      <tr><td><span class="ex-name">Neck Lateral Flexion</span><br><span class="ex-note">Plate or band</span></td><td class="ex-sets">3</td><td>12 each</td></tr>
+    </tbody>
+  </table>
+
+  <div class="subsection">Saturday – Upper B (Vertical Push/Pull)</div>
+  <table class="ex-table">
+    <thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ex-name">Overhead Press</span><br><span class="ex-note">Strict form</span></td><td class="ex-sets">5</td><td>4–6</td></tr>
+      <tr><td><span class="ex-name">Lat Pulldown</span><br><span class="ex-note">Wide grip, pull to upper chest</span></td><td class="ex-sets">4</td><td>8–10</td></tr>
+      <tr><td><span class="ex-name">Incline Dumbbell Press</span></td><td class="ex-sets">3</td><td>8–10</td></tr>
+      <tr><td><span class="ex-name">Close Grip Cable Row</span></td><td class="ex-sets">3</td><td>10–12</td></tr>
+      <tr><td><span class="ex-name">EZ Bar Curl</span><br><span class="ex-note">Easier on the wrists than straight bar</span></td><td class="ex-sets">3</td><td>10–12</td></tr>
+      <tr><td><span class="ex-name">Suitcase Carry</span><br><span class="ex-note">Core stability under load</span></td><td class="ex-sets">3</td><td>30–40m</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- NUTRITION VIEW -->
+<div class="tab-content" id="tab-nutrition">
+  <div class="section-title">Your Numbers</div>
+
+  <div class="macro-grid">
+    <div class="macro-card full">
+      <div class="macro-label">Daily Calories</div>
+      <div class="macro-value">3,200–3,400</div>
+      <div class="macro-unit">kcal per day</div>
+    </div>
+    <div class="macro-card">
+      <div class="macro-label">Protein</div>
+      <div class="macro-value">260–270</div>
+      <div class="macro-unit">grams</div>
+    </div>
+    <div class="macro-card">
+      <div class="macro-label">Carbs</div>
+      <div class="macro-value">350–380</div>
+      <div class="macro-unit">grams</div>
+    </div>
+    <div class="macro-card">
+      <div class="macro-label">Fat</div>
+      <div class="macro-value">90–100</div>
+      <div class="macro-unit">grams</div>
+    </div>
+    <div class="macro-card">
+      <div class="macro-label">Target Weight</div>
+      <div class="macro-value">23st</div>
+      <div class="macro-unit">by October</div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <strong>Training days:</strong> aim for 3,400 kcal &nbsp;|&nbsp; <strong>Rest days:</strong> aim for 3,200 kcal<br>
+    Never go below 3,000 kcal. Too aggressive a deficit costs muscle.
+  </div>
+
+  <div class="section-title">Meal Timings</div>
+
+  <div class="day-type-tabs">
+    <button class="dt-btn active" onclick="showDayType('weights')">Mon/Tue/Thu</button>
+    <button class="dt-btn" onclick="showDayType('saturday')">Saturday</button>
+    <button class="dt-btn" onclick="showDayType('rest')">Rest Days</button>
+  </div>
+
+  <div class="timing-panel active" id="dt-weights">
+    <div class="timing-row"><span class="timing-time">7:40am</span><span class="timing-act">Meal 1 – Breakfast</span></div>
+    <div class="timing-row"><span class="timing-time">10:30am</span><span class="timing-act">Meal 2 – Mid Morning Snack</span></div>
+    <div class="timing-row"><span class="timing-time">1:00pm</span><span class="timing-act">Meal 3 – Lunch</span></div>
+    <div class="timing-row"><span class="timing-time">5:20–5:50</span><span class="timing-act">Meal 4 – Pre-Training Snack</span></div>
+    <div class="timing-row"><span class="timing-time">8:30–9:00</span><span class="timing-act">Meal 5 – Post Weights</span></div>
+    <div class="timing-row"><span class="timing-time">10:00–10:30</span><span class="timing-act">Meal 6 – Before Bed</span></div>
+  </div>
+
+  <div class="timing-panel" id="dt-saturday">
+    <div class="timing-row"><span class="timing-time">9:15am</span><span class="timing-act">Meal 1 – Breakfast</span></div>
+    <div class="timing-row"><span class="timing-time">11:30am</span><span class="timing-act">Meal 2 – Mid Morning Snack</span></div>
+    <div class="timing-row"><span class="timing-time">1:00pm</span><span class="timing-act">Meal 3 – Lunch</span></div>
+    <div class="timing-row"><span class="timing-time">3:30pm</span><span class="timing-act">Meal 4 – Pre-Training Snack</span></div>
+    <div class="timing-row"><span class="timing-time">6:40pm</span><span class="timing-act">Meal 5 – Post Weights</span></div>
+    <div class="timing-row"><span class="timing-time">9:30pm</span><span class="timing-act">Meal 6 – Before Bed</span></div>
+  </div>
+
+  <div class="timing-panel" id="dt-rest">
+    <div class="timing-row"><span class="timing-time">7:15am</span><span class="timing-act">Meal 1 – Breakfast</span></div>
+    <div class="timing-row"><span class="timing-time">10:30am</span><span class="timing-act">Meal 2 – Mid Morning Snack</span></div>
+    <div class="timing-row"><span class="timing-time">1:00pm</span><span class="timing-act">Meal 3 – Lunch (reduce rice to 150g)</span></div>
+    <div class="timing-row"><span class="timing-time" style="color:var(--muted)">–</span><span class="timing-act" style="color:var(--muted)">Meal 4 – Not needed</span></div>
+    <div class="timing-row"><span class="timing-time">6:30pm</span><span class="timing-act">Meal 5 – Evening Meal</span></div>
+    <div class="timing-row"><span class="timing-time">9:30–10:00</span><span class="timing-act">Meal 6 – Before Bed</span></div>
+  </div>
+</div>
+
+<!-- MEALS VIEW -->
+<div class="tab-content" id="tab-meals">
+  <div class="section-title">Daily Meals</div>
+
+  <div class="meal-card" onclick="toggleMeal(this)">
+    <div class="meal-header">
+      <div class="meal-left">
+        <div class="meal-num">1</div>
+        <div class="meal-info">
+          <h3>Breakfast</h3>
+          <div class="meal-kcal">~750 kcal</div>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="meal-body">
+      <div class="meal-macros">
+        <span class="meal-macro">60g <span>protein</span></span>
+        <span class="meal-macro">80g <span>carbs</span></span>
+        <span class="meal-macro">20g <span>fat</span></span>
+      </div>
+      <ul class="meal-items">
+        <li>5 whole eggs scrambled</li>
+        <li>100g oats (dry weight) with water</li>
+        <li>2 slices wholegrain toast</li>
+        <li>250ml skimmed milk in coffee/tea</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="meal-card" onclick="toggleMeal(this)">
+    <div class="meal-header">
+      <div class="meal-left">
+        <div class="meal-num">2</div>
+        <div class="meal-info">
+          <h3>Mid Morning Snack</h3>
+          <div class="meal-kcal">~400 kcal</div>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="meal-body">
+      <div class="meal-macros">
+        <span class="meal-macro">40g <span>protein</span></span>
+        <span class="meal-macro">45g <span>carbs</span></span>
+        <span class="meal-macro">8g <span>fat</span></span>
+      </div>
+      <ul class="meal-items">
+        <li>250g low fat Greek yoghurt</li>
+        <li>80g berries</li>
+        <li>1 scoop whey protein mixed in</li>
+        <li>2 oatcakes</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="meal-card" onclick="toggleMeal(this)">
+    <div class="meal-header">
+      <div class="meal-left">
+        <div class="meal-num">3</div>
+        <div class="meal-info">
+          <h3>Lunch</h3>
+          <div class="meal-kcal">~700 kcal</div>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="meal-body">
+      <div class="meal-macros">
+        <span class="meal-macro">55g <span>protein</span></span>
+        <span class="meal-macro">80g <span>carbs</span></span>
+        <span class="meal-macro">18g <span>fat</span></span>
+      </div>
+      <ul class="meal-items">
+        <li>250g chicken breast (grilled)</li>
+        <li>200g cooked basmati rice</li>
+        <li>Large mixed salad, olive oil dressing (1 tbsp)</li>
+        <li>1 piece of fruit</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="meal-card" onclick="toggleMeal(this)">
+    <div class="meal-header">
+      <div class="meal-left">
+        <div class="meal-num">4</div>
+        <div class="meal-info">
+          <h3>Pre-Training Snack</h3>
+          <div class="meal-kcal">~350 kcal · weights days only</div>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="meal-body">
+      <div class="meal-macros">
+        <span class="meal-macro">30g <span>protein</span></span>
+        <span class="meal-macro">50g <span>carbs</span></span>
+        <span class="meal-macro">5g <span>fat</span></span>
+      </div>
+      <ul class="meal-items">
+        <li>1 scoop whey protein with water</li>
+        <li>2 slices wholegrain toast with honey</li>
+        <li>Apple or grapes</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="meal-card" onclick="toggleMeal(this)">
+    <div class="meal-header">
+      <div class="meal-left">
+        <div class="meal-num">5</div>
+        <div class="meal-info">
+          <h3>Post Weights</h3>
+          <div class="meal-kcal">~600 kcal</div>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="meal-body">
+      <div class="meal-macros">
+        <span class="meal-macro">50g <span>protein</span></span>
+        <span class="meal-macro">70g <span>carbs</span></span>
+        <span class="meal-macro">12g <span>fat</span></span>
+      </div>
+      <ul class="meal-items">
+        <li>250g lean beef mince (5% fat) or salmon fillet</li>
+        <li>250g white potato (mashed, boiled, or roasted)</li>
+        <li>Large portion green veg (broccoli, spinach, green beans)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="meal-card" onclick="toggleMeal(this)">
+    <div class="meal-header">
+      <div class="meal-left">
+        <div class="meal-num">6</div>
+        <div class="meal-info">
+          <h3>Before Bed</h3>
+          <div class="meal-kcal">~400 kcal</div>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="meal-body">
+      <div class="meal-macros">
+        <span class="meal-macro">35g <span>protein</span></span>
+        <span class="meal-macro">30g <span>carbs</span></span>
+        <span class="meal-macro">15g <span>fat</span></span>
+      </div>
+      <ul class="meal-items">
+        <li>250g cottage cheese</li>
+        <li>30g mixed nuts</li>
+        <li>1 scoop casein protein (optional)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-title">Meal Variations</div>
+  <div class="subsection">Breakfast Swaps</div>
+
+  <div class="variation-card">
+    <h4>Omelette</h4>
+    <p>4–5 egg omelette with mushrooms, grilled chicken, and spinach. Side of 2 slices wholegrain toast.</p>
+  </div>
+  <div class="variation-card">
+    <h4>Overnight Oats</h4>
+    <p>100g oats soaked overnight in skimmed milk, 1 scoop protein powder mixed in, topped with berries. Prep the night before.</p>
+  </div>
+  <div class="variation-card">
+    <h4>Eggs and Smoked Salmon</h4>
+    <p>2 poached eggs on wholegrain toast with smoked salmon and spinach. Add extra toast or fruit to make up the carbs.</p>
+  </div>
+
+  <div class="subsection">Lunch Swaps</div>
+  <div class="variation-card">
+    <h4>Turkey Chilli with Rice</h4>
+    <p>Lean turkey mince, kidney beans, tinned tomatoes, peppers, onion, chilli, and cumin over 200g cooked rice. Batch cook Sunday.</p>
+    <a href="https://pinchofyum.com/high-protein-dinners" target="_blank">Recipe →</a>
+  </div>
+  <div class="variation-card">
+    <h4>Tuna and Potato Bowl</h4>
+    <p>2 tins tuna in spring water, 250g boiled potatoes, mixed salad, cherry tomatoes, olive oil and lemon dressing.</p>
+  </div>
+  <div class="variation-card">
+    <h4>Chicken and Rice One-Pot</h4>
+    <p>Chicken thighs, rice, stock, garlic, and paprika cooked together. Great for batch prep.</p>
+    <a href="https://www.nourishmovelove.com/high-protein-dinners/" target="_blank">Recipe →</a>
+  </div>
+  <div class="variation-card">
+    <h4>Jacket Potato</h4>
+    <p>Large jacket potato (~350g) with tuna mayo, cottage cheese and chilli, or lean mince chilli.</p>
+  </div>
+
+  <div class="subsection">Evening Meal Swaps</div>
+  <div class="variation-card">
+    <h4>Sesame Beef and Broccoli</h4>
+    <p>Lean beef strips, broccoli, garlic, ginger, soy sauce, and sesame oil. Serve over rice.</p>
+    <a href="https://pinchofyum.com/high-protein-dinners" target="_blank">Recipe →</a>
+  </div>
+  <div class="variation-card">
+    <h4>Honey Glazed Salmon Sheet Pan</h4>
+    <p>Salmon glazed with honey, soy, and garlic. Roasted on one tray with veg and potatoes. Under 30 minutes.</p>
+    <a href="https://www.nourishmovelove.com/high-protein-dinners/" target="_blank">Recipe →</a>
+  </div>
+  <div class="variation-card">
+    <h4>Lean Beef Mince Bolognese</h4>
+    <p>5% fat mince, tinned tomatoes, onion, garlic, and herbs over wholegrain pasta. Batch cook the sauce.</p>
+  </div>
+  <div class="variation-card">
+    <h4>Turkey Stuffed Peppers</h4>
+    <p>Ground turkey, rice, tomato sauce baked inside peppers. Portions itself naturally.</p>
+    <a href="https://immigrantstable.com/19-easy-high-protein-meals-that-fill-you-up-without-the-food-coma/" target="_blank">Recipe →</a>
+  </div>
+  <div class="variation-card">
+    <h4>Grilled Chicken with Roasted Potatoes</h4>
+    <p>Season chicken thighs, roast with chunked white potatoes and veg. One sheet pan, minimal effort.</p>
+  </div>
+</div>
+
+<!-- TIPS VIEW -->
+<div class="tab-content" id="tab-reminders">
+  <div class="section-title">Training Tips</div>
+  <div class="reminder-item"><span class="reminder-icon">💪</span><span><strong>Neck work every session</strong> – non-negotiable for props. Scrums put serious load through your cervical spine.</span></div>
+  <div class="reminder-item"><span class="reminder-icon">🔥</span><span><strong>Warm up properly</strong> – 5 min bike + mobility + ramp-up sets before your first lift. You're going from a desk to a barbell.</span></div>
+  <div class="reminder-item"><span class="reminder-icon">📈</span><span><strong>Progressive overload</strong> – add weight or a rep each week. Track your numbers. Don't just repeat the same session.</span></div>
+  <div class="reminder-item"><span class="reminder-icon">😴</span><span><strong>Deload every 4–6 weeks</strong> – drop volume by ~40%, keep intensity. Don't skip it.</span></div>
+  <div class="reminder-item"><span class="reminder-icon">🦵</span><span><strong>Bulgarian Split Squats</strong> – start lighter than you think. Use a rack for balance while you build into them.</span></div>
+
+  <div class="section-title">Nutrition Tips</div>
+  <div class="reminder-item"><span class="reminder-icon">💧</span><span><strong>Hydration</strong> – 4–5 litres of water per day minimum. More on hard training days.</span></div>
+  <div class="reminder-item"><span class="reminder-icon">🍳</span><span><strong>Batch cook Sundays</strong> – chicken, mince, rice, and potatoes all prep well for the week. Saves you mid-week.</span></div>
+  <div class="reminder-item"><span class="reminder-icon">⏱️</span><span><strong>Post-weights protein within an hour</strong> of finishing your session.</span></div>
+  <div class="reminder-item"><span class="reminder-icon">🌙</span><span><strong>Don't skip Meal 6</strong> – cottage cheese and casein are slow-release protein that feeds muscle recovery overnight.</span></div>
+  <div class="reminder-item"><span class="reminder-icon">🍗</span><span><strong>Protein before carbs at meals</strong> – keeps you fuller for longer.</span></div>
+  <div class="reminder-item"><span class="reminder-icon">⚖️</span><span><strong>Never go below 3,000 kcal</strong> – too aggressive a deficit will cost you muscle and tank your performance.</span></div>
+
+  <div class="section-title">Pre-Season</div>
+  <div class="info-box">
+    Around <strong>4 weeks before pre-season</strong>, shift from off-season building to maintenance. Drop gym days to 2, cut volume, and adjust calories upward slightly to fuel match days. Review the plan at that point.
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <button class="nav-btn active" id="nav-week" onclick="showSection('week')">
+    <span class="nav-icon">📅</span>Week
+  </button>
+  <button class="nav-btn" id="nav-sessions" onclick="showSection('sessions')">
+    <span class="nav-icon">🏋️</span>Sessions
+  </button>
+  <button class="nav-btn" id="nav-nutrition" onclick="showSection('nutrition')">
+    <span class="nav-icon">📊</span>Nutrition
+  </button>
+  <button class="nav-btn" id="nav-meals" onclick="showSection('meals')">
+    <span class="nav-icon">🍽️</span>Meals
+  </button>
+  <button class="nav-btn" id="nav-reminders" onclick="showSection('reminders')">
+    <span class="nav-icon">💡</span>Tips
+  </button>
+</div>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    const btns = document.querySelectorAll('.tab-btn');
+    const tabs = ['week','sessions','nutrition','meals','reminders'];
+    btns[tabs.indexOf(id)].classList.add('active');
+  }
+
+  function showSection(id) {
+    showTab(id);
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('nav-' + id).classList.add('active');
+    window.scrollTo(0,0);
+  }
+
+  function toggleDay(card) {
+    if (card.classList.contains('rest-day')) return;
+    card.classList.toggle('open');
+  }
+
+  function toggleMeal(card) {
+    card.classList.toggle('open');
+  }
+
+  function showDayType(type) {
+    document.querySelectorAll('.timing-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.dt-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('dt-' + type).classList.add('active');
+    event.target.classList.add('active');
+  }
+</script>
+</body>
+</html>

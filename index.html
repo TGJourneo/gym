@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover"
+  />
+  <title>Gym</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0d1117" />
+
+  <!-- iOS standalone -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Gym" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+
+  <link rel="stylesheet" href="./css/app.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- ============================ HOME ============================ -->
+    <section id="view-home" class="view" data-view="home">
+      <!-- rendered by dashboard.js -->
+    </section>
+
+    <!-- ============================ LOG ============================= -->
+    <section id="view-log" class="view" data-view="log" hidden>
+      <!-- rendered by log.js -->
+    </section>
+
+    <!-- ========================= SESSIONS ========================= -->
+    <section id="view-sessions" class="view" data-view="sessions" hidden>
+      <!-- rendered by sessions.js -->
+    </section>
+
+    <!-- ========================== HISTORY ========================== -->
+    <section id="view-history" class="view" data-view="history" hidden>
+      <!-- rendered by history.js -->
+    </section>
+
+    <!-- ============================ BODY =========================== -->
+    <section id="view-body" class="view" data-view="body" hidden>
+      <!-- rendered by body.js -->
+    </section>
+
+    <!-- =========================== COACH =========================== -->
+    <section id="view-coach" class="view" data-view="coach" hidden>
+      <!-- rendered by summary.js -->
+    </section>
+
+    <!-- ========================= PROGRESS ========================= -->
+    <section id="view-progress" class="view" data-view="progress" hidden>
+      <!-- rendered by progress.js (incl. exercise-library management) -->
+    </section>
+  </div>
+
+  <!-- ====================== BOTTOM NAV ============================= -->
+  <nav id="bottom-nav" class="bottom-nav" aria-label="Primary">
+    <button class="nav-btn is-active" data-nav="home" aria-label="Home">
+      <span class="nav-icon" aria-hidden="true">⌂</span>
+      <span class="nav-label">Home</span>
+    </button>
+    <button class="nav-btn" data-nav="sessions" aria-label="Sessions">
+      <span class="nav-icon" aria-hidden="true">📋</span>
+      <span class="nav-label">Sessions</span>
+    </button>
+    <button class="nav-btn" data-nav="history" aria-label="History">
+      <span class="nav-icon" aria-hidden="true">≣</span>
+      <span class="nav-label">History</span>
+    </button>
+    <button class="nav-btn" data-nav="body" aria-label="Body">
+      <span class="nav-icon" aria-hidden="true">⚖</span>
+      <span class="nav-label">Body</span>
+    </button>
+    <button class="nav-btn" data-nav="coach" aria-label="Coach">
+      <span class="nav-icon" aria-hidden="true">✨</span>
+      <span class="nav-label">Coach</span>
+    </button>
+    <button class="nav-btn" data-nav="progress" aria-label="Progress">
+      <span class="nav-icon" aria-hidden="true">📈</span>
+      <span class="nav-label">Progress</span>
+    </button>
+  </nav>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
